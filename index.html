@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <input type="text" id="a">
+    <input type="text" id="b">
+    <button onclick="fetches()">Submit</button>
+
+    <script>
+        function fetches(){
+            
+            axios.post("http://localhost:3000/sum",{
+                a:document.getElementById("a").value,
+                b:document.getElementById("b").value
+            }) .then(res => {
+            console.log("Response:", res.data);
+            alert("Sum = " + res.data.sum);
+        })
+        }
+        console.log(axios)
+    </script>
+</body>
+</html>
